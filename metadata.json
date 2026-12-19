@@ -1,0 +1,6 @@
+{
+  "name": "Async FIFO Studio",
+  "description": "Interactive asynchronous FIFO RTL workbench with cycle-accurate dual-clock CDC simulation, GTKWave-style waveforms, 18-scenario scoreboard verification, and downloadable synthesizable SystemVerilog repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

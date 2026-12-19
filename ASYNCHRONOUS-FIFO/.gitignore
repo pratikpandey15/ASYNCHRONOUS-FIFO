@@ -1,0 +1,9 @@
+waveforms/*.vcd
+waveforms/*.vvp
+waveforms/*.fst
+waveforms/*.lxt2
+synthesis/*.json
+synthesis/*.log
+*.out
+*.swp
+.DS_Store

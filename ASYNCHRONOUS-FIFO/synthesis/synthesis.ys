@@ -1,0 +1,26 @@
+# Yosys Synthesis & Static Structure Check Script
+# Run from repository root: yosys -s synthesis/synthesis.ys
+
+read_verilog -sv -DSYNTHESIS rtl/gray_code.sv
+read_verilog -sv -DSYNTHESIS rtl/synchronizer.sv
+read_verilog -sv -DSYNTHESIS rtl/reset_sync.sv
+read_verilog -sv -DSYNTHESIS rtl/async_fifo.sv
+
+# Elaborate default configuration (8-bit x 16-deep)
+hierarchy -check -top async_fifo
+
+# Generic RTL synthesis and optimization
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+# Print cell/resource statistics
+stat
+
+# Export synthesized generic netlist for inspection
+write_json synthesis/async_fifo_netlist.json
